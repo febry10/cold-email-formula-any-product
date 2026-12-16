@@ -27,9 +27,17 @@ Fill the [brackets], delete the e.g. examples, send."""
 def main():
     assert 1 <= len(FORMULA) <= 1000, "formula must be 1-1000 characters"
     assert FORMULA.strip(), "formula must not be only whitespace"
+    # Structural guards: the written output must contain all four parts
+    # of the formula, or the file is useless to a sales team.
+    for part in ("SUBJECTS", "Hi [Name]", "Open to a 15-min call",
+                 "FOLLOW-UP"):
+        assert part in FORMULA, f"formula is missing its {part!r} part"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(FORMULA)
+    assert os.path.getsize("/output/entry.txt") == len(
+        FORMULA.encode("utf-8")
+    ), "output file size does not match the formula bytes"
 
 
 if __name__ == "__main__":
